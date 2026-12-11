@@ -4,251 +4,199 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>EduOps · Teacher tools</title>
-<meta name="description" content="Free classroom tools for teachers, picked and tested by a teacher in Phnom Penh. Games and tools that work on a projector or a phone.">
+<meta name="description" content="Classroom tools I actually use, picked by a teacher in Phnom Penh. Games and tools that work on a projector or a phone.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
-<!-- Ads: when approved, put the AdSense loader here, e.g.
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;700&family=Fredoka:wght@600&family=Kantumruy+Pro:wght@500;700&family=Kdam+Thmor+Pro&family=Noto+Sans:wght@500;700&display=swap" rel="stylesheet">
+<!-- Ads: when approved, uncomment the loader (same publisher ID as kmqr.org).
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3930849842619984" crossorigin="anonymous"></script>
 -->
 <style>
-/* A plain directory with a bit of character: search first, tools as rows,
-   ads in fixed, labelled slots so they never push content around. */
 :root{color-scheme:light dark;
-  --bg:light-dark(#f7f6f2,#12171e);--card:light-dark(#fff,#1a212b);--ink:light-dark(#18233a,#e8eef6);
-  --soft:light-dark(#5a6577,#a3afbf);--line:light-dark(#e2e0d8,#2a3441);--pencil:#f6c026;
-  --red:light-dark(#d23a52,#ff7a8e);--chip:light-dark(#efede6,#232c38)}
+  --bg:light-dark(#f4f3ef,#111110);--ink:light-dark(#151513,#ededea);--soft:light-dark(#6b6a65,#9a9993);
+  --line:light-dark(#dddbd4,#2a2a27);--field:light-dark(#fff,#1b1b19)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:Fredoka,Nunito,sans-serif;font-weight:600;line-height:1.15;margin:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Geist,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
 a{color:inherit}
-:focus-visible{outline:3px solid var(--pencil);outline-offset:2px}
-.in{width:min(1140px,calc(100% - 32px));margin:0 auto}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.in{width:min(1160px,calc(100% - 32px));margin:0 auto}
 
 /* header */
-.top{background:var(--card);border-bottom:1px solid var(--line)}
-.top .in{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px;padding:14px 0}
-.logo{display:flex;align-items:center;gap:10px;text-decoration:none}
-.logo i{width:30px;height:10px;background:var(--ink);border-radius:2px 7px 7px 2px;position:relative;box-shadow:0 0 0 3px var(--pencil)}
-.logo i::after{content:"";position:absolute;right:-8px;top:0;border:5px solid transparent;border-left:8px solid #f2c9a0}
-.logo b{font:600 24px Fredoka,sans-serif;margin-left:4px}
-.logo span{color:var(--soft);font-size:14px;display:block;line-height:1.2}
-.search{flex:1 1 280px;position:relative}
-.search input{width:100%;font:inherit;padding:11px 14px 11px 40px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
-.search input:focus{border-color:var(--ink);outline:none}
-.search svg{position:absolute;left:13px;top:50%;translate:0 -50%;width:18px;height:18px;color:var(--soft)}
-.search kbd{position:absolute;right:12px;top:50%;translate:0 -50%;font:700 12px Nunito;color:var(--soft);border:1px solid var(--line);border-radius:4px;padding:1px 6px}
-.suggest{font-weight:800;font-size:15px;text-decoration:none;padding:10px 14px;border-radius:10px;background:var(--pencil);color:#18233a;white-space:nowrap}
+header{padding:40px 0 8px}
+.brand{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+.brand h1{font-size:22px;font-weight:700;letter-spacing:-.02em;margin:0}
+.brand p{margin:0;color:var(--soft)}
+.lede{font-size:clamp(28px,4.4vw,44px);line-height:1.08;letter-spacing:-.035em;font-weight:500;margin:28px 0 0;max-width:20ch}
+.lede span{color:var(--soft)}
 
-/* ad slots: fixed size so the page never jumps */
-.ad{position:relative;display:flex;align-items:center;justify-content:center;background:var(--chip);border:1px dashed var(--line);border-radius:8px;color:var(--soft);font-size:13px;overflow:hidden}
-.ad::before{content:"Advertisement";position:absolute;top:4px;left:8px;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;opacity:.75}
-.ad-wide{height:90px;max-width:728px;margin:16px auto 0}
-.ad-box{height:250px;width:300px;max-width:100%}
-.ad-row{height:100px;margin:4px 0}
-@media (max-width:760px){.ad-wide{height:100px;max-width:320px}}
+/* controls */
+.bar{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;padding:28px 0 18px;position:sticky;top:0;z-index:5;background:linear-gradient(var(--bg) 82%,transparent)}
+.search{position:relative;flex:0 1 300px}
+.search input{width:100%;font:inherit;font-size:15px;padding:9px 12px 9px 34px;border:1px solid var(--line);border-radius:8px;background:var(--field);color:var(--ink)}
+.search input:focus{outline:none;border-color:var(--ink)}
+.search svg{position:absolute;left:11px;top:50%;translate:0 -50%;width:15px;color:var(--soft)}
+.chips{display:flex;flex-wrap:wrap;gap:4px}
+.chips button{font:500 14px Geist,sans-serif;padding:7px 12px;border-radius:8px;border:0;background:none;color:var(--soft);cursor:pointer}
+.chips button:hover{color:var(--ink)}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.count{margin-left:auto;font-size:14px;color:var(--soft)}
 
-/* layout */
-.page{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:28px;padding:20px 0 40px}
-@media (max-width:900px){.page{grid-template-columns:minmax(0,1fr)}.side{order:2}}
+/* grid of tools */
+h2.sec{font-size:13px;font-weight:500;color:var(--soft);text-transform:uppercase;letter-spacing:.08em;margin:22px 0 12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:18px}
+.grid{container-type:inline-size}
+/* in-grid ad fills the gap left in the last row when the grid has 4 columns */
+@container (min-width:1054px){.grid .ad{grid-column:span 3;min-height:250px;align-self:center}}
 
-/* filters */
-.filters{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:18px}
-.filters button{font:700 14px Nunito,sans-serif;padding:7px 13px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
-.filters button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.count{margin-left:auto;color:var(--soft);font-size:14px}
+/* each card wears its destination's colours and type */
+.card{--bg:#fff;--fg:#111;--mute:#666;--font:Geist,sans-serif;
+  display:flex;flex-direction:column;background:var(--cbg,var(--bg));color:var(--fg);border-radius:14px;overflow:hidden;text-decoration:none;
+  box-shadow:0 0 0 1px rgb(0 0 0/.07),0 1px 2px rgb(0 0 0/.05);transition:translate .2s,box-shadow .2s}
+.card:hover{translate:0 -3px;box-shadow:0 0 0 1px rgb(0 0 0/.1),0 14px 30px -12px rgb(0 0 0/.3)}
+.shot{margin:12px 12px 0;aspect-ratio:16/10;border-radius:8px 8px 0 0;overflow:hidden;background:rgb(0 0 0/.08);position:relative}
+.shot img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+.meta{display:flex;align-items:center;gap:12px;padding:14px 16px 4px}
+.meta img,.meta .lg{width:38px;height:38px;border-radius:9px;flex:none;object-fit:contain}
+.meta b{display:block;font:var(--w,700) 19px/1.15 var(--font);letter-spacing:var(--ls,0)}
+.meta small{display:block;font-size:13px;color:var(--mute)}
+.card p{margin:0;padding:6px 16px 16px;font-size:14.5px;line-height:1.45;color:var(--mute)}
+.mine-tag{margin-left:auto;align-self:flex-start;font:500 11px Geist,sans-serif;text-transform:uppercase;letter-spacing:.06em;padding:3px 7px;border-radius:5px;border:1px solid currentColor;opacity:.7;white-space:nowrap}
 
-section.group{margin-bottom:28px}
-.group h2{font-size:21px;display:flex;align-items:baseline;gap:10px;margin-bottom:10px}
-.group h2 small{font:400 14px Nunito,sans-serif;color:var(--soft)}
+.fractions{--bg:#2a1414;--fg:#fff;--mute:#e6c9c3;--font:Fredoka,sans-serif;--w:600;background:linear-gradient(#d7263d 0 64px,#2a1414 64px)}
+.kmqr{--bg:#10110e;--fg:#ede8dc;--mute:#a7a596;--font:"Kdam Thmor Pro","Kantumruy Pro",sans-serif;--w:400;background:linear-gradient(90deg,#a9ff4d 0 10px,#10110e 10px)}
+.kmqr .shot{border:1px solid #696b61;border-bottom:0}
+.clock{--bg:#0d1416;--fg:#f4f0ee;--mute:#9fb6bb;--font:"Noto Sans",sans-serif;background:radial-gradient(120% 70% at 50% 0,#1d3a40,#0d1416 70%)}
+.clock .meta b{color:#f0a3bc}
+.playground{--bg:#131314;--fg:#e3e3e3;--mute:#a8abb1;--font:"Google Sans Text","Google Sans",Geist,sans-serif;--w:500}
+.goblin{--bg:#fff;--fg:#212529;--mute:#6c757d;--font:system-ui,sans-serif;border-top:6px solid #97c906}
+.goblin .shot{background:#f6fbe6}
+.notebook{--bg:#f8fafd;--fg:#1f1f1f;--mute:#5e5e5e;--font:"Google Sans Text","Google Sans",system-ui,sans-serif;--w:500;background:linear-gradient(#eef3fd,#f8fafd 60%)}
+.scratch{--bg:#855cd6;--fg:#fff;--mute:#e3d9fb;--font:"Helvetica Neue",Helvetica,Arial,sans-serif}
+.scratch .meta img{width:auto;height:30px;border-radius:0}
+.photopea{--bg:#1d1d1f;--fg:#fff;--mute:#b5b5b8;--font:system-ui,sans-serif;background:linear-gradient(135deg,#2a2a2e,#3b2633)}
+.unsplash{--bg:#fff;--fg:#111;--mute:#767676;--font:ui-sans-serif,system-ui,sans-serif;--w:600}
 
-/* own tools: cards with a small drawing */
-.mine{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:14px}
-.card{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;text-decoration:none;transition:border-color .15s,translate .15s}
-.card:hover{border-color:var(--ink);translate:0 -2px}
-.pic{height:86px;display:flex;align-items:center;justify-content:center}
-.card .txt{padding:12px 14px 14px;display:flex;flex-direction:column;gap:4px;flex:1}
-.card h3{font-size:18px}
-.card p{margin:0;color:var(--soft);font-size:14.5px}
-.card .go{margin-top:auto;padding-top:8px;font-weight:800;font-size:14px}
-.badge{align-self:flex-start;font-size:11.5px;font-weight:800;letter-spacing:.03em;text-transform:uppercase;color:var(--red)}
-.choc{background:#d7263d;gap:5px;padding:0 30px}
-.choc i{flex:1;height:48px;border-radius:5px;background:#5b3320;box-shadow:inset 0 -4px 0 rgba(0,0,0,.25)}
-.choc i.on{background:linear-gradient(160deg,#ffe08a,#f4b942);box-shadow:inset 0 -4px 0 #c98d12;transform:translateY(-4px)}
-.qr{background:#e9f1fb}.qr svg{width:64px;height:64px}
-.spiral{background:#0f1730}.spiral svg{width:78px;height:78px}
+/* made previews for sites we can't screenshot */
+.art{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:20px}
+.art-play{background:radial-gradient(80% 90% at 30% 20%,#2a3550,#131314 70%)}
+.art-play strong{font:500 clamp(22px,3vw,30px)/1.1 "Google Sans Text",Geist,sans-serif;letter-spacing:-.02em;background:linear-gradient(90deg,#4285f4,#9b72cb,#d96570);-webkit-background-clip:text;background-clip:text;color:transparent}
+.art-play span{display:block;margin-top:8px;font-size:13px;color:#a8abb1}
+.art-uns{background:#fff;border-bottom:1px solid #eee}
+.art-uns span{display:block;margin-top:14px;font-weight:600;font-size:13px;color:#767676}
 
-/* curated: compact rows */
-.list{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
-.row{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:4px 14px;align-items:center;padding:12px 16px;text-decoration:none;border-top:1px solid var(--line)}
-.row:first-child{border-top:0}
-.row:hover{background:var(--chip)}
-.row .ic{width:40px;height:40px;border-radius:9px;display:grid;place-items:center;font:600 18px Fredoka,sans-serif;color:#fff}
-.row b{font:600 17px Fredoka,sans-serif}
-.row .d{display:block;color:var(--soft);font-size:14.5px}
-.row .tag{font-size:12.5px;font-weight:800;padding:3px 9px;border-radius:999px;background:var(--chip);color:var(--soft);white-space:nowrap}
-@media (max-width:520px){.row{grid-template-columns:40px minmax(0,1fr)}.row .tag{display:none}}
-.none{display:none;padding:24px;text-align:center;color:var(--soft);background:var(--card);border:1px dashed var(--line);border-radius:12px}
+/* ads: fixed sizes, clearly labelled, never between a tool and its link */
+.ad{position:relative;display:flex;align-items:center;justify-content:center;border:1px dashed var(--line);border-radius:14px;color:var(--soft);font-size:12px;min-height:250px}
+.ad::before{content:"Ad";position:absolute;top:8px;left:10px;font-size:11px;letter-spacing:.06em;text-transform:uppercase}
+.ad-wide{min-height:90px;max-width:728px;margin:8px auto 0}
+@media (max-width:760px){.ad-wide{min-height:100px;max-width:320px}}
 
-/* sidebar */
-.side{display:flex;flex-direction:column;gap:18px}
-.box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
-.box h2{font-size:18px;margin-bottom:6px}
-.box p,.box li{color:var(--soft);font-size:14.5px;margin:0}
-.box ul{margin:8px 0 0;padding-left:18px;display:grid;gap:4px}
-.box a{font-weight:800}
-.sticky{position:sticky;top:16px;display:flex;flex-direction:column;gap:18px;align-items:center}
-@media (max-width:900px){.sticky{position:static}}
-
-footer{border-top:1px solid var(--line);padding:18px 0 32px;color:var(--soft);font-size:14px}
-footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 20px}
+.none{display:none;color:var(--soft);padding:30px 0}
+footer{margin-top:56px;border-top:1px solid var(--line);padding:20px 0 40px;color:var(--soft);font-size:14px}
+footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
 
-<header class="top"><div class="in">
-  <a class="logo" href="/"><i></i><div><b>EduOps</b><span>Teacher tools, picked by a teacher</span></div></a>
-  <label class="search">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
-    <input id="q" type="search" placeholder="Search tools: fractions, QR, images…" aria-label="Search tools" autocomplete="off">
-    <kbd aria-hidden="true">/</kbd>
-  </label>
-  <a class="suggest" href="https://working-draft.org/contact/">Suggest a tool</a>
-</div></header>
+<header class="in">
+  <div class="brand"><h1>EduOps</h1><p>by Arttu, a teacher in Phnom Penh</p></div>
+  <p class="lede">Classroom tools I actually use. <span>Free to start, fine on a projector or a phone.</span></p>
+</header>
 
-<div class="in">
-  <!-- Top banner: 728×90 desktop, 320×100 phone. Replace the inside with the AdSense <ins> tag. -->
-  <div class="ad ad-wide" role="complementary" aria-label="Advertisement"></div>
-</div>
-
-<div class="in page">
-<main>
-  <div class="filters" role="group" aria-label="Filter by type">
-    <button type="button" data-f="all" aria-pressed="true">All</button>
-    <button type="button" data-f="mine" aria-pressed="false">Made by me</button>
-    <button type="button" data-f="maths" aria-pressed="false">Maths</button>
-    <button type="button" data-f="ai" aria-pressed="false">AI</button>
-    <button type="button" data-f="materials" aria-pressed="false">Making materials</button>
-    <button type="button" data-f="coding" aria-pressed="false">Coding</button>
-    <button type="button" data-f="routine" aria-pressed="false">Classroom routine</button>
+<main class="in">
+  <div class="bar">
+    <label class="search">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+      <input id="q" type="search" placeholder="Search" aria-label="Search tools" autocomplete="off">
+    </label>
+    <div class="chips" role="group" aria-label="Filter">
+      <button type="button" data-f="all" aria-pressed="true">All</button>
+      <button type="button" data-f="mine" aria-pressed="false">Made by me</button>
+      <button type="button" data-f="lesson" aria-pressed="false">In the lesson</button>
+      <button type="button" data-f="ai" aria-pressed="false">AI</button>
+      <button type="button" data-f="materials" aria-pressed="false">Making materials</button>
+    </div>
     <span class="count" id="count" aria-live="polite"></span>
   </div>
 
-  <section class="group" aria-labelledby="h-mine">
-    <h2 id="h-mine">Made by me <small>Free, no login, works on a projector or phone</small></h2>
-    <div class="mine">
-      <a class="card item" href="/fractions/" data-f="mine maths" data-k="chocolate bar fractions maths grade 6 cambridge game">
-        <div class="pic choc" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div>
-        <div class="txt">
-          <span class="badge">Maths game · Grade 6</span>
-          <h3>Chocolate bar fractions</h3>
-          <p>Split a bar, take the pieces, type the fraction. Four levels, stars saved on the device.</p>
-          <span class="go">Open the game →</span>
-        </div>
+  <section class="group" aria-labelledby="h1">
+    <h2 class="sec" id="h1">Made by me</h2>
+    <div class="grid">
+      <a class="card item fractions" href="/fractions/" data-f="mine lesson" data-k="maths fractions grade 6 cambridge game chocolate">
+        <div class="shot"><img src="img/shots/fractions.webp" alt="" loading="lazy" width="640" height="400"></div>
+        <div class="meta"><div><b>Chocolate bar fractions</b><small>eduops.working-draft.org</small></div><span class="mine-tag">By me</span></div>
+        <p>Split the bar, take the pieces, type the fraction. Four levels for Grade 6, stars saved on each device.</p>
       </a>
-      <a class="card item" href="https://kmqr.org" data-f="mine materials" data-k="kmqr qr code maker khmer english link worksheet">
-        <div class="pic qr" aria-hidden="true"><svg viewBox="0 0 25 25" shape-rendering="crispEdges" id="qrpic"></svg></div>
-        <div class="txt">
-          <span class="badge">Any subject · Khmer &amp; English</span>
-          <h3>KMQR code maker</h3>
-          <p>Turn any link into a QR code for slides and handouts. Students scan instead of typing.</p>
-          <span class="go">Open KMQR →</span>
-        </div>
+      <a class="card item kmqr" href="https://kmqr.org" data-f="mine materials" data-k="qr code khmer english link handout">
+        <div class="shot"><img src="img/shots/kmqr.webp" alt="" loading="lazy" width="640" height="400"></div>
+        <div class="meta"><img src="img/kmqr.svg" alt=""><div><b>KMQR</b><small>kmqr.org · ខ្មែរ &amp; English</small></div><span class="mine-tag">By me</span></div>
+        <p>Turn any link into a QR code for slides and handouts. Download PNG or SVG.</p>
       </a>
-      <a class="card item" href="https://working-draft.org/polyrhythm/clock/" data-f="mine routine" data-k="polyrhythmic clock spiral calm music silent work timer bell">
-        <div class="pic spiral" aria-hidden="true"><svg viewBox="-60 -60 120 120" id="spiralpic"></svg></div>
-        <div class="txt">
-          <span class="badge">Class clock · Calm</span>
-          <h3>Polyrhythmic clock</h3>
-          <p>A one-hour spiral on the real clock with slow bells. For silent work or settling after break.</p>
-          <span class="go">Open the clock →</span>
-        </div>
+      <a class="card item clock" href="https://working-draft.org/polyrhythm/clock/" data-f="mine lesson" data-k="clock calm music silent work timer bell spiral polyrhythm">
+        <div class="shot"><img src="img/shots/clock.webp" alt="" loading="lazy" width="640" height="400"></div>
+        <div class="meta"><img src="img/wd.svg" alt=""><div><b>Polyrhythmic clock</b><small>working-draft.org</small></div><span class="mine-tag">By me</span></div>
+        <p>A one-hour spiral locked to the real clock, with slow bells. Leave it up during silent work.</p>
+      </a>
+      <a class="card item playground" href="https://teachers-playground.ai.studio/" data-f="mine ai" data-k="teacher's playground ai sandbox experiments ai studio">
+        <div class="shot"><div class="art art-play" aria-hidden="true"><div><strong>Teacher's Playground</strong><span>Built in Google AI Studio</span></div></div></div>
+        <div class="meta"><div><b>Teacher's Playground</b><small>teachers-playground.ai.studio</small></div><span class="mine-tag">By me</span></div>
+        <p>My sandbox of AI tools and experiments for teaching.</p>
       </a>
     </div>
   </section>
 
-  <section class="group" aria-labelledby="h-picked">
-    <h2 id="h-picked">Picked by me <small>Made by others, free to start</small></h2>
-    <div class="list">
-      <a class="row item" href="https://teachers-playground.ai.studio/" data-f="ai" data-k="teacher's playground ai sandbox experiments">
-        <span class="ic" style="background:#6c5ce7" aria-hidden="true">T</span>
-        <span><b>Teacher's Playground</b><span class="d">My sandbox of AI tools and experiments for teaching.</span></span>
-        <span class="tag">AI</span></a>
-      <a class="row item" href="https://goblin.tools/" data-f="ai routine" data-k="goblin tools task steps executive function students freeze">
-        <span class="ic" style="background:#2e9e6a" aria-hidden="true">g</span>
-        <span><b>goblin.tools</b><span class="d">Breaks a big task into small steps. Good for students who freeze at the start.</span></span>
-        <span class="tag">AI</span></a>
-      <a class="row item" href="https://notebook.google/" data-f="ai" data-k="gemini notebook notebooklm documents sources questions">
-        <span class="ic" style="background:#3b7ddd" aria-hidden="true">G</span>
-        <span><b>Gemini Notebook</b><span class="d">Ask questions about your own documents and sources. Formerly NotebookLM.</span></span>
-        <span class="tag">AI</span></a>
-    </div>
-    <!-- In-feed ad: one only, between lists. -->
-    <div class="ad ad-row" role="complementary" aria-label="Advertisement" style="margin:14px 0"></div>
-    <div class="list">
-      <a class="row item" href="https://scratch.mit.edu/" data-f="coding" data-k="scratch block coding games animations">
-        <span class="ic" style="background:#f39c12" aria-hidden="true">S</span>
-        <span><b>Scratch</b><span class="d">Block coding for games and animations. Free, runs in the browser.</span></span>
-        <span class="tag">Coding</span></a>
-      <a class="row item" href="https://www.photopea.com/" data-f="materials" data-k="photopea image editor posters worksheet graphics photoshop">
-        <span class="ic" style="background:#18a497" aria-hidden="true">P</span>
-        <span><b>Photopea</b><span class="d">A full image editor in the browser, for posters and worksheet graphics.</span></span>
-        <span class="tag">Materials</span></a>
-      <a class="row item" href="https://unsplash.com/" data-f="materials" data-k="unsplash free photos images slides handouts">
-        <span class="ic" style="background:#2d3436" aria-hidden="true">U</span>
-        <span><b>Unsplash</b><span class="d">Free high-quality photos for slides and handouts.</span></span>
-        <span class="tag">Materials</span></a>
+  <!-- Banner: 728×90 desktop, 320×100 phone. Put the AdSense <ins> tag inside. -->
+  <div class="ad ad-wide" role="complementary" aria-label="Advertisement"></div>
+
+  <section class="group" aria-labelledby="h2">
+    <h2 class="sec" id="h2">Picked by me</h2>
+    <div class="grid">
+      <a class="card item goblin" href="https://goblin.tools/" data-f="ai lesson" data-k="goblin task steps todo students freeze executive function">
+        <div class="shot"><img src="img/shots/goblin.webp" alt="" loading="lazy" width="640" height="400"></div>
+        <div class="meta"><img src="img/goblin.png" alt=""><div><b>goblin.tools</b><small>goblin.tools</small></div></div>
+        <p>Breaks a big task into small steps. Good for students who freeze at the start.</p>
+      </a>
+      <a class="card item notebook" href="https://notebook.google/" data-f="ai" data-k="gemini notebook notebooklm documents sources research">
+        <div class="shot"><img src="img/shots/notebook.webp" alt="" loading="lazy" width="640" height="400"></div>
+        <div class="meta"><img src="img/notebook.svg" alt=""><div><b>Gemini Notebook</b><small>notebook.google · was NotebookLM</small></div></div>
+        <p>Ask questions about your own documents and sources, and get answers that cite them.</p>
+      </a>
+      <a class="card item scratch" href="https://scratch.mit.edu/" data-f="lesson" data-k="scratch coding block games animations programming">
+        <div class="shot"><img src="img/shots/scratch.webp" alt="" loading="lazy" width="640" height="400"></div>
+        <div class="meta"><img src="img/scratch.png" alt="Scratch"><div><small>scratch.mit.edu</small></div></div>
+        <p>Block coding for stories, games and animations. Free, runs in the browser.</p>
+      </a>
+
+
+      <a class="card item photopea" href="https://www.photopea.com/" data-f="materials" data-k="photopea image editor posters worksheet graphics photoshop">
+        <div class="shot"><img src="img/shots/photopea.webp" alt="" loading="lazy" width="640" height="400"></div>
+        <div class="meta"><img src="img/photopea.png" alt=""><div><b>Photopea</b><small>photopea.com</small></div></div>
+        <p>A full image editor in the browser, for posters and worksheet graphics.</p>
+      </a>
+      <!-- In-grid ad: 300×250 or responsive. Put the AdSense <ins> tag inside. -->
+      <div class="ad" role="complementary" aria-label="Advertisement"></div>
+      <a class="card item unsplash" href="https://unsplash.com/" data-f="materials" data-k="unsplash free photos images slides handouts">
+        <div class="shot"><div class="art art-uns" aria-hidden="true"><div><svg viewBox="0 0 32 32" width="44" height="44"><path d="M10 9V0h12v9H10zm12 5h10v18H0V14h10v9h12v-9z" fill="#111"/></svg><span>The internet's source for visuals.</span></div></div></div>
+        <div class="meta"><svg class="lg" viewBox="0 0 32 32" aria-hidden="true"><path d="M10 9V0h12v9H10zm12 5h10v18H0V14h10v9h12v-9z" fill="#111"/></svg><div><b>Unsplash</b><small>unsplash.com</small></div></div>
+        <p>Free, high-quality photos for slides and handouts.</p>
+      </a>
     </div>
   </section>
 
-  <p class="none" id="none">Nothing matches. <a href="https://working-draft.org/contact/">Tell me what you were looking for</a> and I'll look for a good one.</p>
+  <p class="none" id="none">Nothing matches. <a href="https://working-draft.org/contact/">Tell me what you need</a> and I'll find a good one.</p>
 </main>
 
-<aside class="side">
-  <div class="box">
-    <h2>Who picks these</h2>
-    <p>I'm Arttu, a teacher in Phnom Penh. Every tool here is one I've used with a real class. To be listed, a tool has to:</p>
-    <ul>
-      <li>be free to start</li>
-      <li>work on a projector or a phone</li>
-      <li>be worth the lesson time</li>
-    </ul>
-  </div>
-  <div class="sticky">
-    <!-- Sidebar ad: 300×250. Replace the inside with the AdSense <ins> tag. -->
-    <div class="ad ad-box" role="complementary" aria-label="Advertisement"></div>
-    <div class="box" style="width:100%">
-      <h2>Know a good one?</h2>
-      <p>Send me a tool you use in class. <a href="https://working-draft.org/contact/">Suggest a tool</a></p>
-    </div>
-  </div>
-</aside>
-</div>
-
 <footer><div class="in">
-  <span>Ads keep EduOps free. Nobody pays to be listed, and my own tools stay ad-free for students.</span>
+  <span>Ads keep EduOps free. Nobody pays to be listed. Know a good tool? <a href="https://working-draft.org/contact/">Tell me</a>.</span>
   <span>Part of <a href="https://working-draft.org">Working-Draft.org</a></span>
 </div></footer>
 
 <script>
 {
-  // small drawings for my own tools
-  const q=document.getElementById('qrpic');
-  if(q){let s=7,c='';const r=()=>(s=s*16807%2147483647)/2147483647;
-    const f=(x,y)=>`<rect x="${x}" y="${y}" width="7" height="7" fill="#18233a"/><rect x="${x+1}" y="${y+1}" width="5" height="5" fill="#e9f1fb"/><rect x="${x+2}" y="${y+2}" width="3" height="3" fill="#18233a"/>`;
-    for(let y=0;y<25;y++)for(let x=0;x<25;x++){const inF=(x<8&&y<8)||(x>16&&y<8)||(x<8&&y>16);if(!inF&&r()<.48)c+=`<rect x="${x}" y="${y}" width="1" height="1" fill="#18233a"/>`}
-    q.innerHTML=c+f(0,0)+f(18,0)+f(0,18)}
-  const sp=document.getElementById('spiralpic');
-  if(sp){let h='<line x1="0" y1="0" x2="0" y2="-56" stroke="#f6c026" stroke-width="1.5"/>';
-    const cols=['#ff6b81','#f6c026','#7fd3ff','#9ef0b0','#c9a7ff'];
-    for(let i=0;i<9;i++){const rad=12+i*5.4,a=i*.62;h+=`<circle r="${rad}" fill="none" stroke="#2a3a66"/><circle cx="${(Math.sin(a)*rad).toFixed(2)}" cy="${(-Math.cos(a)*rad).toFixed(2)}" r="2.6" fill="${cols[i%5]}"/>`}
-    sp.innerHTML=h}
-
-  // search + filter
   const input=document.getElementById('q'),items=[...document.querySelectorAll('.item')],
-        btns=[...document.querySelectorAll('.filters button')],count=document.getElementById('count'),none=document.getElementById('none');
+        btns=[...document.querySelectorAll('.chips button')],count=document.getElementById('count'),none=document.getElementById('none');
   let filter='all';
   function apply(){
     const words=input.value.toLowerCase().trim().split(/\s+/).filter(Boolean);let n=0;
@@ -257,7 +205,9 @@ footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 20p
       const ok=(filter==='all'||el.dataset.f.split(' ').includes(filter))&&words.every(w=>hay.includes(w));
       el.hidden=!ok;if(ok)n++;
     }
-    document.querySelectorAll('.list,section.group').forEach(g=>g.hidden=!g.querySelector('.item:not([hidden])'));
+    document.querySelectorAll('section.group').forEach(g=>g.hidden=!g.querySelector('.item:not([hidden])'));
+    const narrowed=filter!=='all'||words.length;
+    document.querySelectorAll('.grid .ad').forEach(a=>a.hidden=narrowed);
     count.textContent=n+(n===1?' tool':' tools');
     none.style.display=n?'none':'block';
   }
