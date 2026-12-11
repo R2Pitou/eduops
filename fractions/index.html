@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chocolate bar fractions</title>
+<meta name="claude:search" content="An interactive bar model game for finding fractions of amounts. Players split a chocolate bar into equal pieces, tap pieces to take them, and type the answer, across four levels: unit fractions, proper fractions, improper fractions and mystery-number reverse problems. It looks like a bright chocolate bar in a red wrapper, and works as maths enrichment or homework practice for fractions as operators.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday learning for 11-year-olds: bright, friendly, clear
+   IDEA a chocolate bar you snap into equal pieces and share (Maria's chocolate, p. 84)
+   PICTURE the bar itself, large: pieces with their values, taken pieces in gold foil
+   COLOUR white ground, wrapper red band, chocolate brown pieces, gold foil accent, green for right
+   TYPE Fredoka display + Nunito text
+   LAYOUT red wrapper header with levels; task line; full-width bar; controls; answer row. Phone: same order, stacked */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#1a1311);--ink:light-dark(#2a1a12,#f6ebe3);--soft:light-dark(#7a5a48,#c9ad9c);--wrap:light-dark(#d7263d,#a81d30);--choc:light-dark(#5b3320,#6e3e27);--chocL:light-dark(#7a4a30,#8a5236);--gold:#f4b942;--goldD:#c98d12;--panel:light-dark(#fff0e8,#2a1d18);--line:light-dark(#ecd3c4,#47332a);--ok:light-dark(#178a4b,#4fd18b);--bad:light-dark(#c21f35,#ff7a8a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.disp{font-family:Fredoka,Nunito,sans-serif;letter-spacing:-.01em}
+button{font:inherit;cursor:pointer}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.wrap{background:var(--wrap);color:#fff;padding:18px max(5vw,16px) 0}
+.wrap-in{max-width:1100px;margin:0 auto}
+.top{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:8px 20px}
+.wrap h1{margin:0;font-size:clamp(30px,5vw,46px);line-height:1.05;font-weight:700}
+.stars{font-family:Fredoka,sans-serif;font-size:18px;font-weight:600;white-space:nowrap;background:rgba(0,0,0,.18);padding:6px 14px;border-radius:999px}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.tab{border:0;background:rgba(255,255,255,.16);color:#fff;padding:10px 16px 12px;border-radius:14px 14px 0 0;font-weight:800;font-size:15px;min-height:44px}
+.tab[aria-selected=true]{background:var(--bg);color:var(--ink)}
+.tab small{display:block;font-weight:700;font-size:13px;opacity:.85}
+.tab:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+@media(max-width:600px){.tabs{display:grid;grid-template-columns:1fr 1fr;padding-bottom:14px}.tab{border-radius:12px;padding:8px 10px}.tab[aria-selected=true]{box-shadow:0 0 0 3px var(--gold)}}
+</style>
+<header class="wrap">
+  <div class="wrap-in">
+    <div class="top">
+      <h1>Chocolate bar fractions</h1>
+      <div class="stars" id="stars">★ 0 / 20</div>
+    </div>
+    <div class="tabs" role="tablist" id="tabs"></div>
+  </div>
+</header>
+
+<style>
+main{width:min(1100px,calc(100% - 2*max(5vw,16px)));margin:0 auto;padding:22px 0 40px}
+.task{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin:0 0 6px}
+.task h2{margin:0;font-size:clamp(26px,4vw,38px);line-height:1.1;font-weight:600}
+.frac{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1;margin:0 .12em;font-weight:700}
+.frac b{padding:0 .15em .06em;border-bottom:.08em solid currentColor}
+.frac i{font-style:normal;padding-top:.06em}
+.hint{color:var(--soft);margin:0 0 18px;max-width:70ch}
+.dots{display:flex;gap:6px;margin-left:auto}
+.dot{width:14px;height:14px;border-radius:50%;background:var(--line)}
+.dot.done{background:var(--gold)}
+.dot.now{box-shadow:0 0 0 3px var(--wrap)}
+</style>
+<main>
+  <div class="task">
+    <h2 id="q">Find <span class="frac"><b>3</b><i>4</i></span> of 20</h2>
+    <div class="dots" id="dots" aria-label="Progress in this level"></div>
+  </div>
+  <p class="hint" id="hint">Split the bar into equal pieces, tap the pieces you need, then type your answer.</p>
+
+<style>
+.predict{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin:0 0 16px}
+.predict span{font-weight:800}
+.chip{border:2px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:8px 16px;min-height:44px;font-weight:700}
+.chip[aria-pressed=true]{border-color:var(--wrap);background:var(--wrap);color:#fff}
+.bars{display:grid;gap:14px;margin:0 0 18px}
+.barrow{display:grid;gap:6px}
+.barlab{display:flex;align-items:center;gap:8px;font-family:Fredoka,sans-serif;font-weight:600;font-size:18px}
+.barlab::before,.barlab::after{content:"";flex:1;border-top:2px solid var(--soft);height:8px;border-left:2px solid var(--soft)}
+.barlab::after{border-left:0;border-right:2px solid var(--soft)}
+.bar{display:flex;gap:4px;padding:6px;border-radius:14px;background:var(--choc);box-shadow:0 6px 0 color-mix(in srgb,var(--choc) 60%,#000)}
+.pc{flex:1 1 0;height:clamp(78px,12vw,112px);border:0;border-radius:9px;background:linear-gradient(160deg,var(--chocL),var(--choc));box-shadow:inset 0 0 0 3px rgba(255,255,255,.08),inset 0 -6px 0 rgba(0,0,0,.25);color:#fff;font-family:Fredoka,sans-serif;font-weight:600;font-size:clamp(13px,2.4vw,20px);display:flex;align-items:center;justify-content:center;padding:0 2px;transition:transform .15s;overflow:hidden;white-space:nowrap}
+.pc.on{background:linear-gradient(160deg,#ffe08a,var(--gold));color:#3a2408;box-shadow:inset 0 0 0 3px #fff6d8,inset 0 -6px 0 var(--goldD);transform:translateY(-6px)}
+.pc:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.pc.odd{color:#f3c9b5;font-size:clamp(12px,1.9vw,16px)}
+.shared{font-weight:800;text-align:center;color:var(--goldD);min-height:1.5em}
+</style>
+  <div class="predict" id="predict" hidden>
+    <span id="pq">Predict: will the answer be</span>
+    <button class="chip" data-p="big" aria-pressed="false">bigger than 20</button>
+    <button class="chip" data-p="small" aria-pressed="false">smaller than 20</button>
+  </div>
+  <div class="bars" id="bars"></div>
+  <div class="shared" id="shared"></div>
+
+<style>
+.ctrls{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin:6px 0 20px}
+.stepper{display:flex;align-items:center;gap:6px;background:var(--panel);border-radius:14px;padding:6px}
+.stepper button{width:44px;height:44px;border-radius:10px;border:0;background:var(--choc);color:#fff;font-size:24px;font-weight:800;line-height:1}
+.stepper button:disabled{opacity:.35;cursor:default}
+.stepper output{min-width:9.5em;text-align:center;font-weight:800}
+.btn{border:2px solid var(--line);background:var(--bg);color:var(--ink);border-radius:12px;padding:8px 14px;min-height:44px;font-weight:700}
+.btn:hover{border-color:var(--soft)}
+.btn:focus-visible,.stepper button:focus-visible,.chip:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.answer{display:flex;flex-wrap:wrap;align-items:center;gap:10px;background:var(--panel);border-radius:18px;padding:14px}
+.answer label{font-weight:800}
+.answer input{font:700 20px Fredoka,sans-serif;width:7.5em;padding:8px 12px;border:2px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);min-height:48px}
+.answer input:focus{outline:3px solid var(--gold);outline-offset:1px}
+.go{border:0;background:var(--wrap);color:#fff;font-weight:800;border-radius:12px;padding:10px 22px;min-height:48px;font-size:18px}
+.go:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.fb{margin:14px 0 0;padding:14px 16px;border-radius:14px;border-left:6px solid var(--line);background:var(--panel);min-height:3.2em}
+.fb.ok{border-color:var(--ok)}
+.fb.bad{border-color:var(--bad)}
+.fb strong{font-family:Fredoka,sans-serif;font-size:19px}
+.sum{font-family:Fredoka,sans-serif;font-size:20px;font-weight:600;white-space:nowrap}
+</style>
+  <div class="ctrls">
+    <div class="stepper">
+      <button id="minus" aria-label="Fewer pieces">−</button>
+      <output id="count" aria-live="polite">1 piece</output>
+      <button id="plus" aria-label="More pieces">+</button>
+    </div>
+    <button class="btn" id="addBar">+ Add another whole bar</button>
+    <button class="btn" id="removeBar">− Remove a bar</button>
+    <button class="btn" id="reset">Start this one again</button>
+  </div>
+  <form class="answer" id="form">
+    <label for="ans" id="ansLab">Answer:</label>
+    <input id="ans" inputmode="decimal" autocomplete="off" placeholder="?">
+    <button class="go" type="submit" id="check">Check</button>
+    <button class="go" type="button" id="next" hidden>Next ›</button>
+  </form>
+  <div class="fb" id="fb" aria-live="polite">Tip: the <b>denominator</b> (bottom number) tells you how many equal pieces. The <b>numerator</b> (top number) tells you how many pieces to take.</div>
+
+<style>
+.how{margin-top:28px;display:grid;grid-template-columns:repeat(auto-fit,minmax(14em,1fr));gap:14px}
+.how div{border:2px solid var(--line);border-radius:16px;padding:14px 16px}
+.how h3{margin:0 0 4px;font:600 18px Fredoka,sans-serif}
+.how p{margin:0;color:var(--soft);font-size:16px}
+</style>
+  <section class="how" aria-label="How to play">
+    <div><h3>1. Split</h3><p>Use − and + until the bar has as many equal pieces as the denominator.</p></div>
+    <div><h3>2. Take</h3><p>Tap the pieces you need. The numerator says how many. Need more than one whole? Add another bar.</p></div>
+    <div><h3>3. Answer</h3><p>Add up the gold pieces and type the answer. Every level has 5 challenges and 5 stars.</p></div>
+  </section>
+</main>
+
+<script>
+{
+const LEVELS=[
+  {name:'Level 1',sub:'One piece'},
+  {name:'Level 2',sub:'More pieces'},
+  {name:'Level 3',sub:'More than a whole'},
+  {name:'Level 4',sub:'Mystery number'}
+];
+const PER=5,MAXN=12,MAXBARS=3;
+const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const fr=(a,b)=>`<span class="frac"><b>${a}</b><i>${b}</i></span>`;
+const fmt=v=>Number.isInteger(v)?String(v):(Math.round(v*100)/100).toString();
+
+function makeTask(L){
+  if(L===0){const b=rnd(2,10);return{a:1,b,w:b*rnd(2,12)}}
+  if(L===1){const b=rnd(3,10);return{a:rnd(2,b-1),b,w:b*rnd(2,10)}}
+  if(L===2){const b=rnd(2,6);return{a:rnd(b+1,2*b-1),b,w:b*rnd(2,8)}}
+  const b=rnd(3,8),k=rnd(2,9),a=Math.random()<.25?rnd(b+1,Math.min(2*b-1,b+3)):rnd(1,b-1);
+  return{a,b,k:a*k,w:b*k,rev:true};
+}
+
+let saved={};try{saved=JSON.parse(localStorage.getItem('fracbar-v1')||'{}')}catch(e){}
+let st=Object.assign({level:0,done:[0,0,0,0]},saved,window.claude?.hot?.data||{});
+let task,n,nb,on,pred,solved;
+
+const $=id=>document.getElementById(id);
+function save(){try{localStorage.setItem('fracbar-v1',JSON.stringify({level:st.level,done:st.done}))}catch(e){}}
+window.claude?.hot?.snapshot?.(()=>({level:st.level,done:st.done}));
+
+function renderTabs(){
+  $('tabs').innerHTML=LEVELS.map((l,i)=>`<button class="tab" role="tab" aria-selected="${i===st.level}" data-l="${i}">${l.name}<small>${l.sub}<br>${'★'.repeat(st.done[i])}${'☆'.repeat(PER-st.done[i])}</small></button>`).join('');
+  const tot=st.done.reduce((s,x)=>s+x,0);
+  $('stars').textContent=`★ ${tot} / ${PER*LEVELS.length}`;
+  $('dots').innerHTML=Array.from({length:PER},(_,i)=>`<span class="dot ${i<st.done[st.level]?'done':''} ${i===Math.min(st.done[st.level],PER-1)?'now':''}"></span>`).join('');
+}
+
+function newTask(){
+  task=makeTask(st.level);n=1;nb=1;on=new Set();pred=null;solved=false;
+  const t=task;
+  $('q').innerHTML=t.rev?`${fr(t.a,t.b)} of a number is ${t.k}. What is the number?`:`Find ${fr(t.a,t.b)} of ${t.w}`;
+  $('hint').textContent=t.rev
+    ?'Split the bar into equal pieces and take the pieces that make '+t.k+'. Then work out the whole bar.'
+    :st.level===2?'This fraction is more than one whole, so you will need another bar.':'Split the bar into equal pieces, tap the pieces you need, then type your answer.';
+  const showP=st.level===1||st.level===2;
+  $('predict').hidden=!showP;
+  if(showP){$('pq').textContent='Predict first: will the answer be';
+    document.querySelectorAll('[data-p]').forEach(b=>{b.setAttribute('aria-pressed','false');b.textContent=(b.dataset.p==='big'?'bigger than ':'smaller than ')+t.w})}
+  $('ansLab').textContent=t.rev?'The number is:':'Answer:';
+  $('ans').value='';$('next').hidden=true;$('check').hidden=false;
+  $('fb').className='fb';
+  $('fb').innerHTML=t.rev
+    ?'Tip: the gold pieces together are worth '+t.k+'. Find what <b>one</b> piece is worth first.'
+    :'Tip: the <b>denominator</b> (bottom number) tells you how many equal pieces. The <b>numerator</b> (top number) tells you how many pieces to take.';
+  renderTabs();draw();
+}
+
+function pieceVal(){
+  const t=task;
+  if(!t.rev)return t.w/n;
+  if(n===t.b&&on.size===t.a)return t.k/t.a;
+  return null;
+}
+
+function draw(){
+  const t=task,v=pieceVal();
+  for(const key of [...on]){const [bi,pi]=key.split('-').map(Number);if(bi>=nb||pi>=n)on.delete(key)}
+  let html='';
+  for(let bi=0;bi<nb;bi++){
+    let ps='';
+    for(let pi=0;pi<n;pi++){
+      const k=bi+'-'+pi,isOn=on.has(k);
+      const lab=v===null?'?':fmt(v);
+      const odd=v!==null&&!Number.isInteger(v);
+      ps+=`<button class="pc ${isOn?'on':''} ${odd?'odd':''}" data-k="${k}" aria-pressed="${isOn}" aria-label="Piece ${pi+1} of bar ${bi+1}, worth ${lab}">${lab}</button>`;
+    }
+    const top=t.rev?(n===t.b&&on.size===t.a?fmt(t.k/t.a*t.b):'?'):t.w;
+    html+=`<div class="barrow"><div class="barlab">${bi===0?'One whole = '+top:'Another whole = '+top}</div><div class="bar">${ps}</div></div>`;
+  }
+  $('bars').innerHTML=html;
+  $('count').textContent=n===1?'1 piece':`${n} equal pieces`;
+  $('minus').disabled=n<=1;$('plus').disabled=n>=MAXN;
+  $('addBar').disabled=nb>=MAXBARS;$('removeBar').hidden=nb<=1;
+  const s=on.size;
+  if(!s){$('shared').textContent=''}
+  else if(t.rev){$('shared').textContent=`You took ${s} gold piece${s>1?'s':''}`+(n===t.b&&s===t.a?`, worth ${t.k} together`:'')}
+  else{$('shared').textContent=`You took ${s} piece${s>1?'s':''} × ${fmt(t.w/n)} = ${fmt(s*t.w/n)}`}
+}
+
+function modelNote(){
+  const t=task,s=on.size,bits=[];
+  if(n!==t.b)bits.push(`your bar has ${n} piece${n>1?'s':''}, but the denominator is ${t.b}`);
+  if(n===t.b&&t.a>n*nb)bits.push(`you need ${t.a} pieces, but your bar only has ${n*nb}, so add another whole bar`);
+  else if(s!==t.a)bits.push(`you took ${s} piece${s===1?'':'s'}, but the numerator is ${t.a}`);
+  return bits.length?' Your bar model does not match yet: '+bits.join(', and ')+'.':'';
+}
+
+function check(e){
+  e&&e.preventDefault();
+  if(solved)return;
+  const t=task,raw=$('ans').value.trim().replace(',','.');
+  const v=Number(raw),fb=$('fb');
+  if(!raw||!isFinite(v)){fb.className='fb bad';fb.innerHTML='<strong>Type a number first.</strong>';return}
+  if(!$('predict').hidden&&!pred){fb.className='fb bad';fb.innerHTML='<strong>Make your prediction first.</strong> Will the answer be bigger or smaller than '+t.w+'?';return}
+  const right=t.rev?t.k/t.a*t.b:t.w/t.b*t.a,eq=(x,y)=>Math.abs(x-y)<1e-9;
+  if(eq(v,right)){
+    solved=true;
+    if(st.done[st.level]<PER)st.done[st.level]++;save();
+    const sum=t.rev
+      ?`${t.k} ÷ ${t.a} = ${fmt(t.k/t.a)} for one piece, × ${t.b} = ${fmt(right)}`
+      :`${t.w} ÷ ${t.b} × ${t.a} = ${fmt(right)}`;
+    let p='';
+    if(pred){const big=t.a>t.b;p=(pred===(big?'big':'small'))?' Your prediction was right!':' Your prediction was not quite right.';
+      p+=big?' The numerator is bigger than the denominator, so the answer is bigger than '+t.w+'.':' The numerator is smaller than the denominator, so the answer is smaller than '+t.w+'.'}
+    const m=modelNote();
+    fb.className='fb ok';
+    fb.innerHTML=`<strong>Correct!</strong> <span class="sum">${sum}</span>.${p}${m?m+' Can you fix it?':''}`;
+    $('check').hidden=true;$('next').hidden=false;
+    if(st.done[st.level]>=PER){fb.innerHTML+=` <br><strong>Level complete! ★★★★★</strong>`+(st.level<LEVELS.length-1?' Try the next level.':' You finished every level!')}
+    renderTabs();$('next').focus();return;
+  }
+  fb.className='fb bad';let msg;
+  if(!t.rev&&t.a!==t.b&&eq(v,t.w/t.a*t.b))msg=`It looks like you divided by ${t.a} and multiplied by ${t.b}. Swap them: divide by the <b>denominator</b>, ${t.b}, then multiply by the <b>numerator</b>, ${t.a}.`;
+  else if(!t.rev&&eq(v,t.w/t.b)&&t.a!==1)msg=`That is <b>one</b> piece. You need ${t.a} pieces.`;
+  else if(!t.rev&&eq(v,t.w))msg=`That is the whole bar. You need ${fr(t.a,t.b)} of it.`;
+  else if(t.rev&&eq(v,t.k/t.a))msg=`That is what <b>one</b> piece is worth. How many pieces make the whole bar?`;
+  else if(t.rev&&eq(v,t.k/t.b*t.a))msg=`That is the wrong way round. The ${t.a} gold piece${t.a>1?'s are':' is'} worth ${t.k} together, so find one piece first.`;
+  else if(t.rev&&eq(v,t.k))msg=`${t.k} is only the gold pieces. The question asks for the whole bar.`;
+  else msg=t.rev?`Split the bar into ${t.b} pieces and take ${t.a}. Those ${t.a} pieces are worth ${t.k} together.`:`Split the bar into ${t.b} equal pieces. What is each piece worth? Then take ${t.a} of them.`;
+  fb.innerHTML='<strong>Not yet.</strong> '+msg+modelNote();
+}
+
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('[data-l]');if(!b)return;st.level=+b.dataset.l;save();newTask()});
+$('bars').addEventListener('click',e=>{const b=e.target.closest('.pc');if(!b||solved)return;const k=b.dataset.k;on.has(k)?on.delete(k):on.add(k);draw();const f=$('bars').querySelector(`[data-k="${k}"]`);f&&f.focus({preventScroll:true})});
+$('minus').addEventListener('click',()=>{if(n>1){n--;draw()}});
+$('plus').addEventListener('click',()=>{if(n<MAXN){n++;draw()}});
+$('addBar').addEventListener('click',()=>{if(nb<MAXBARS){nb++;draw()}});
+$('removeBar').addEventListener('click',()=>{if(nb>1){nb--;draw()}});
+$('reset').addEventListener('click',()=>{n=1;nb=1;on=new Set();solved=false;$('ans').value='';$('check').hidden=false;$('next').hidden=true;document.querySelectorAll('[data-p]').forEach(b=>b.setAttribute('aria-pressed','false'));pred=null;$('fb').className='fb';$('fb').textContent='Fresh bar. Split it, take your pieces, and try again.';draw()});
+$('predict').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(!b)return;pred=b.dataset.p;document.querySelectorAll('[data-p]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)))});
+$('form').addEventListener('submit',check);
+$('next').addEventListener('click',()=>{if(st.done[st.level]>=PER&&st.level<LEVELS.length-1){st.level++;save()}newTask();$('ans').focus()});
+
+function start(){newTask()}
+window.claude?.hot?.ready?window.claude.hot.ready(start):start();
+}
+</script>
+</body>
+</html>
